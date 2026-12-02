@@ -2,7 +2,7 @@
 
 ## Documentation
 
-- [Using Karakeep](https://github.com/karakeep-app/karakeep/tree/main/docs/docs/04-using-karakeep) — bookmarking, lists, tags, importing, and the search query language.
+- [Using Karakeep](https://github.com/karakeep-app/karakeep/tree/main/docs/help) — bookmarking, lists, tags, importing, and the search query language.
 - [Integrations](https://github.com/karakeep-app/karakeep/tree/main/docs/docs/05-integrations) — the command-line tool, MCP server, SingleFile, RSS feeds, and agent skills.
 - [AI providers](https://github.com/karakeep-app/karakeep/blob/main/docs/docs/03-configuration/02-different-ai-providers.md) — which models work for tagging and how to set them up.
 - [FAQ](https://github.com/karakeep-app/karakeep/blob/main/docs/docs/06-administration/02-FAQ.md) — common questions from people running Karakeep.
