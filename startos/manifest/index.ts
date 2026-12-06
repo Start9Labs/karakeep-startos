@@ -15,9 +15,9 @@ export const manifest = setupManifest({
   // index data (main.ts).
   volumes: ['main', 'startos'],
   images: {
-    // Official multi-arch image. Confirmed on ghcr.io 2026-11-15: amd64 + arm64.
+    // Official multi-arch image. Confirmed on ghcr.io 2026-12-06: amd64 + arm64.
     karakeep: {
-      source: { dockerTag: 'ghcr.io/karakeep-app/karakeep:0.35.0' },
+      source: { dockerTag: 'ghcr.io/karakeep-app/karakeep:0.36.0' },
       arch: ['x86_64', 'aarch64'],
     },
     // Headless Chrome used by the crawler for screenshots/archival. Tagged by
