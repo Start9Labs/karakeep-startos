@@ -17,7 +17,7 @@ export const uiInterfaceId = 'ui'
 export const adminEmail = 'admin@karakeep.local'
 
 export const dataMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: 'data',
   mountpoint: '/data',
   readonly: false,

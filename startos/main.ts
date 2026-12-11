@@ -98,7 +98,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         effects,
         { imageId: 'meilisearch' },
         sdk.Mounts.of().mountVolume({
-          volumeId: 'main',
+          volume: sdk.volumes.main,
           subpath: 'meilisearch',
           mountpoint: '/meili_data',
           readonly: false,
@@ -120,11 +120,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: null, // internal sidecar, not shown to the user
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://127.0.0.1:${meiliPort}/health`,
             {
+              signal,
               // Meilisearch answers /health slowly while indexing a backlog;
               // the 1s default flaps and takes karakeep down with it.
               timeout: 15_000,
@@ -190,11 +191,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Web Interface'),
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://127.0.0.1:${uiPort}/api/health`,
             {
+              signal,
               successMessage: i18n('Karakeep is ready'),
               errorMessage: i18n('Karakeep is not ready'),
             },
