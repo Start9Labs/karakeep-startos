@@ -7,14 +7,14 @@ Upstream is tracked as three independently pinned prebuilt Docker images in
   `ghcr.io/karakeep-app/karakeep:<version>` (no `v` prefix on the image tag,
   unlike the git release tag which does have one).
 - `images.chrome.source.dockerTag` — `ghcr.io/karakeep-app/karakeep-chrome`,
-  tagged by its bundled Chrome version, not the Karakeep app version. Pin the
-  tag of upstream's `docker/chrome/Dockerfile` `GOOGLE_CHROME_VERSION` at the
-  matching Karakeep git tag (published as `<version>-r<n>`; take the highest
-  `-r`). Upstream's compose file uses the floating `release` tag, so it does
-  not move with Karakeep releases — check the Dockerfile. The version in the
-  image tag identifies Google Chrome on x86_64 only; arm64 installs Debian
-  trixie's Chromium independently. Before claiming a browser security fix for
-  arm64, verify its installed Chromium version in the upstream publish logs.
+  tagged by Google Chrome's version on x86_64. Start with the highest
+  published `<version>-r<n>` for `GOOGLE_CHROME_VERSION` in
+  `docker/chrome/Dockerfile` at the matching Karakeep git tag, not the floating
+  `release` tag in upstream's compose file. The pin can move ahead for a
+  security fix. A replacement must retain the shipped security fixes on both
+  architectures. The arm64 image installs Debian trixie's Chromium
+  independently. Verify its installed version in the upstream publish logs
+  when comparing fixes on arm64.
 - `images.meilisearch.source.dockerTag` — `getmeili/meilisearch`, pinned to
   whatever version upstream's own `docker/docker-compose.yml` ships. Bump it
   in lockstep with that file, not independently — a mismatched Meilisearch
@@ -43,8 +43,8 @@ Upstream is tracked as three independently pinned prebuilt Docker images in
 
 ## Applying the bump
 
-1. Update `images.karakeep.source.dockerTag` (and `images.meilisearch.source.dockerTag`
-   if upstream's compose file moved it) in `startos/manifest/index.ts`.
+1. Update `images.karakeep.source.dockerTag` in `startos/manifest/index.ts`.
+   Apply the Chrome and Meilisearch pin rules above.
 2. Bump the version in `startos/versions/current.ts` to match
    (`<upstream-version-without-v>:0`).
 3. Before bumping, diff upstream's `packages/shared/config.ts` (env var
