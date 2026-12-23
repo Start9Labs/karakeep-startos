@@ -22,10 +22,10 @@ export const manifest = setupManifest({
     },
     // Headless Chrome used by the crawler for screenshots/archival. Tagged by
     // its bundled Chrome version, not the karakeep app version. Confirmed on
-    // ghcr.io 2026-11-28: amd64 + arm64.
+    // ghcr.io 2026-12-23: amd64 + arm64.
     chrome: {
       source: {
-        dockerTag: 'ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r2',
+        dockerTag: 'ghcr.io/karakeep-app/karakeep-chrome:159.0.8154.112-r1',
       },
       arch: ['x86_64', 'aarch64'],
     },
